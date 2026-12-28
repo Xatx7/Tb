@@ -141,7 +141,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 <button class="to-top" id="toTop" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
 
 <div class="float-bar">
-  <button class="float-btn" onclick="doCopy(this)">📋 复制本站链接</button>
+  <button class="float-btn" onclick="doCopy(this)">📋 复制本站网址可永久收藏</button>
 </div>
 
 <script>
@@ -191,7 +191,7 @@ function fb(text,done){
 function write(text,done){if(navigator.clipboard&&location.protocol==='https:'){navigator.clipboard.writeText(text).then(done).catch(()=>fb(text,done))}else{fb(text,done)}}
 function doCopy(btn){
   write(SITE,()=>{
-	showTip('✅ 链接已复制，快发给朋友吧');vibrate([40]);
+	showTip('✅ 欢迎分享给需要的人');vibrate([40]);
 	if(!btn)return;const o=btn.innerHTML;btn.classList.add('done');btn.innerHTML='✅ 已复制';
 	setTimeout(()=>{btn.classList.remove('done');btn.innerHTML=o},2000);
   });
